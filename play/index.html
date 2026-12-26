@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>历史风暴 · 正在加载</title>
+<style>html,body{margin:0;height:100%;background:#0d1216;color:#e8eef2;font:16px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center}
+.b{width:min(420px,80vw);text-align:center}h1{letter-spacing:.08em}.bar{height:8px;background:#26323b;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#f2b632;transition:width .2s}</style></head>
+<body><div class="b"><h1>历史风暴</h1><div class="bar"><i id="p"></i></div><p id="t">正在加载游戏（约 45 MB）…</p></div>
+<script>
+(async()=>{const P=document.getElementById('p'),T=document.getElementById('t');try{
+const names=await (await fetch('parts.json',{cache:'no-cache'})).json();const out=[];
+for(let i=0;i<names.length;i++){const r=await fetch(names[i]);if(!r.ok)throw new Error(names[i]+' '+r.status);out.push(await r.text());P.style.width=((i+1)/names.length*100)+'%';}
+T.textContent='正在启动…';await new Promise(r=>setTimeout(r,30));
+const html=out.join('');document.open();document.write(html);document.close();
+}catch(e){T.textContent='加载失败，请刷新重试（'+e.message+'）';}})();
+</script></body></html>
